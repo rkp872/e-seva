@@ -30,30 +30,18 @@ public class EmailService {
 	@Async
 	public Future<String> sendEmail(String subject, String message, String to) {
 
-		System.out.println("Inside mail Service");
-
-		// String email = env.getProperty("spring.email.username");
-		// String password = env.getProperty("spring.email.password");
-
-		System.out.println(email);
-		System.out.println(password);
-
 		String from = email;
 
 		// VARIABLE FOR GMAIL HOST
 		String host = "smtp.gmail.com";
 
-		// GET THE SYSTEM PROPERTIES
-
-		Properties properties = System.getProperties();
-		System.out.println("Properties : " + properties);
-
-		// SETTING IMPORTANT INFORMATION TO PROPERTIES OBJECT
-
+		Properties properties = new Properties();
 		properties.put("mail.smtp.host", host);
 		properties.put("mail.smtp.port", "465");
 		properties.put("mail.smtp.ssl.enable", "true");
 		properties.put("mail.smtp.auth", "true");
+		properties.put("mail.smtp.user", email);
+		properties.put("mail.smtp.password", password);
 
 		// STEP 1 : GET SESSION OBJECT
 		// -----------------------------------------
